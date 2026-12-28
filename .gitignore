@@ -1,0 +1,10 @@
+.DS_Store
+.ipynb_checkpoints/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.pt
+*.pt.part
+*.json.part
+character_d3pm_runs/
+old experiments/checkpoints/

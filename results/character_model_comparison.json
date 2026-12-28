@@ -1,0 +1,120 @@
+{
+  "comparison": "character_d3pm_vs_autoregressive_v1",
+  "corpus_fingerprint": "4454d7100ea8c9f4ff2292f8eaff65f9a96648917ec0f2bf17080dd1f37e26df",
+  "checkpoint_choice": "best",
+  "checkpoints": {
+    "d3pm": {
+      "run": "tinystories_char_5m",
+      "step": 81704,
+      "training_seconds": 8100.398645621999,
+      "parameters": 4984157
+    },
+    "ar": {
+      "run": "tinystories_char_ar_5m",
+      "step": 81704,
+      "training_seconds": 10669.518285849,
+      "parameters": 4852573
+    }
+  },
+  "evaluation": {
+    "batches": 8,
+    "batch_size": 32,
+    "seed": 2026,
+    "seconds": 3.5893193340161815,
+    "metrics": {
+      "evaluated_characters": 65536,
+      "ar_nll_bpc": 0.8960304279128246,
+      "ar_next_character_accuracy": 0.8033905029296875,
+      "d3pm_bound_bpc_mc": 1.815049002844552,
+      "d3pm_half_mask_hidden_ce_nats": 1.0180903623611433,
+      "d3pm_half_mask_hidden_accuracy": 0.6946494464944649,
+      "half_mask_hidden_characters": 32520
+    },
+    "device": "cpu",
+    "pytorch": "2.10.0",
+    "threads": 4
+  },
+  "samples": [
+    {
+      "model": "d3pm",
+      "seed": 123,
+      "temperature": 1.0,
+      "seconds": 0.6658319999987725,
+      "text": "d stuck, and yumm back. They pendlesh more thi the truck the ant was flawing noise saw it again! It took in the swron and Lily with had man peek on the booke was so happy her and drownning, pot!\" he was and wrong around,\"\n\nLily tart of food of low excited "
+    },
+    {
+      "model": "ar",
+      "seed": 123,
+      "temperature": 1.0,
+      "seconds": 0.8275635829777457,
+      "text": " his surprise!\n\nThe guard had learnt how to play and he decided to enjoy the curious cat. He was so excited he jumped near the same pond to a wave at him! He asked the lady why she was on the warning.\n\n\"What do you stay?\" the lady asked.\n\nThe lady smiled a"
+    },
+    {
+      "model": "d3pm",
+      "seed": 456,
+      "temperature": 1.0,
+      "seconds": 0.6417967500165105,
+      "text": " lef the to said. He hoped at out to exciting. Help, some dangerhed it she harded he ende. It could bed braved to noise!\n\nHe asked his felong toy sprowed beared. His dad ral the moster and waved all crangle, so ca trother why mor to hit he ends walked he w"
+    },
+    {
+      "model": "ar",
+      "seed": 456,
+      "temperature": 1.0,
+      "seconds": 0.8279463750077412,
+      "text": "om saw the ones were stuck in the sand. He tried to carefully push them, but the sand was too high. The little boy was worried. He cried and cried.\n\nThe joy had roared traffic. The sand was hot and nice. He felt comfortable. When he reached the sand, he wa"
+    },
+    {
+      "model": "d3pm",
+      "seed": 123,
+      "temperature": 0.85,
+      "seconds": 0.6400016250263434,
+      "text": "he book, and jump back. They began so more thi the truck the pot was flawing nown!\n\nOw laft tie the book in the swool of aroun. She had and peek on the booke was so happy and had drop a new pot. The oas and wrong around, and their they find to leased they "
+    },
+    {
+      "model": "ar",
+      "seed": 123,
+      "temperature": 0.85,
+      "seconds": 0.829496874997858,
+      "text": " his string. He was surprised and happy. He played with the truck all day and made many new adventures.\n\nAs he walked around, he saw something very strange. It was a magical box up that he had never seen before. Before he knew, he was decided to explore a "
+    },
+    {
+      "model": "d3pm",
+      "seed": 456,
+      "temperature": 0.85,
+      "seconds": 0.7140610829810612,
+      "text": " like he took it. He hoped at her to exciting prestly too sing the bit she found the ends. It could bed braved to noise!\n\nHe asked his felong the shrowed beared. He recided  She poited and waved all cringme, so ca tripped out her to hit he ends walked her "
+    },
+    {
+      "model": "ar",
+      "seed": 456,
+      "temperature": 0.85,
+      "seconds": 0.8248641250247601,
+      "text": "om saw the moon and ran to her. She got angry and kicked her arms and said, \"You should not leave the moon far away. They are not yours. They are not mine. You are angry and don't stop.\" She grabbed the moon and took the moon. The moon turned around and sa"
+    }
+  ],
+  "completions": [
+    {
+      "model": "d3pm",
+      "seed": 42,
+      "prefix": "Once upon a time, there was a little ",
+      "seconds": 0.6425144580134656,
+      "text": "Once upon a time, there was a little betters about the point abount a toy veryone her full and every slittle with othere 3 yater.\n\nThe tall a big save Lily she castle, and called the would jam of the came bitter its play, fastly saw athing. She neighle and",
+      "temperature": 1.0
+    },
+    {
+      "model": "ar",
+      "seed": 42,
+      "prefix": "Once upon a time, there was a little ",
+      "seconds": 0.7850183749978896,
+      "text": "Once upon a time, there was a little boy who wanted to sleep with his family. One day he was walking sleeping in the park when he was a special girl who was playing outside. She walked up to the sky and soon the birds were leaving the ground. They asked Da",
+      "temperature": 1.0
+    }
+  ],
+  "caveats": [
+    "AR NLL and D3PM variational bound are distinct estimands.",
+    "Same seed controls reproducibility within each model, not identical random choices across models.",
+    "D3PM prefix continuation freezes the prompt but is not a conditionally trained continuation model.",
+    "Generation time reflects this notebook implementation and hardware; AR uses no KV cache."
+  ],
+  "dataset_revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64"
+}
