@@ -54,3 +54,42 @@ def test_comparison_rejects_revising_checkpoint(tmp_path):
             return
         exec(source.replace('./character_d3pm_runs', str(tmp_path)), namespace)
     pytest.fail('Comparison checkpoint loader is missing')
+
+
+def test_three_model_comparison(tmp_path, monkeypatch):
+    for model in ('d3pm', 'ar', 'revising'):
+        run_script(model, tmp_path, '--smoke')
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.syspath_prepend(str(ROOT))
+    import torch
+    import train_revising
+
+    torch.set_num_threads(1)
+    cells = json.loads((ROOT / 'Compare_Character_Models.ipynb').read_text())['cells']
+    namespace = {}
+    for cell in cells:
+        if cell['cell_type'] != 'code':
+            continue
+        source = ''.join(cell['source'])
+        if 'DIFFUSION_RUN =' in source:
+            source = source.replace('./character_d3pm_runs', '.').replace("_5m'", "_5m_smoke'")
+            source = source.replace('EVAL_BATCHES = 8', 'EVAL_BATCHES = 1')
+            source = source.replace('EVAL_BATCH_SIZE = 32', 'EVAL_BATCH_SIZE = 4')
+            source = source.replace("Once upon a time, there was a little ", "Once ")
+        exec(source, namespace)
+
+    result = json.loads((tmp_path / 'character_model_comparison.json').read_text())
+    assert set(result['checkpoints']) == {'d3pm', 'revising', 'ar'}
+    assert result['evaluation']['metrics']['revising_bound_bpc_mc'] > 0
+    assert len(result['samples']) == 12
+    assert len(result['completions']) == 3
+    assert all(row['text'].startswith('Once ') for row in result['completions'])
+
+    # Compare the notebook's reverse process with the actual revising trainer.
+    model = namespace['models']['revising']
+    state = namespace['states']['revising']
+    ids, _ = train_revising.sample(model, state['cfg'], namespace['device'], seed=123)
+    expected = train_revising.decode_tokens(ids[0], state['vocab'], model.mask_id)
+    sample = next(row for row in result['samples'] if row['model'] == 'revising')
+    assert sample['text'] == expected

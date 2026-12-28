@@ -1,6 +1,7 @@
 {
-  "comparison": "character_d3pm_vs_autoregressive_v1",
+  "comparison": "character_models_v2",
   "corpus_fingerprint": "4454d7100ea8c9f4ff2292f8eaff65f9a96648917ec0f2bf17080dd1f37e26df",
+  "dataset_revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
   "checkpoint_choice": "best",
   "checkpoints": {
     "d3pm": {
@@ -14,13 +15,22 @@
       "step": 81704,
       "training_seconds": 10669.518285849,
       "parameters": 4852573
+    },
+    "revising": {
+      "run": "tinystories_char_revising_5m",
+      "step": 78190,
+      "training_seconds": 8100.427815858,
+      "parameters": 4984157
     }
   },
   "evaluation": {
     "batches": 8,
     "batch_size": 32,
     "seed": 2026,
-    "seconds": 3.5893193340161815,
+    "device": "cpu",
+    "pytorch": "2.10.0",
+    "threads": 4,
+    "seconds": 4.704085416975431,
     "metrics": {
       "evaluated_characters": 65536,
       "ar_nll_bpc": 0.8960304279128246,
@@ -28,86 +38,120 @@
       "d3pm_bound_bpc_mc": 1.815049002844552,
       "d3pm_half_mask_hidden_ce_nats": 1.0180903623611433,
       "d3pm_half_mask_hidden_accuracy": 0.6946494464944649,
-      "half_mask_hidden_characters": 32520
-    },
-    "device": "cpu",
-    "pytorch": "2.10.0",
-    "threads": 4
+      "half_mask_hidden_characters": 32520,
+      "revising_bound_bpc_mc": 3.125018367734965
+    }
   },
   "samples": [
     {
       "model": "d3pm",
       "seed": 123,
       "temperature": 1.0,
-      "seconds": 0.6658319999987725,
+      "seconds": 0.6575040829775389,
       "text": "d stuck, and yumm back. They pendlesh more thi the truck the ant was flawing noise saw it again! It took in the swron and Lily with had man peek on the booke was so happy her and drownning, pot!\" he was and wrong around,\"\n\nLily tart of food of low excited "
     },
     {
       "model": "ar",
       "seed": 123,
       "temperature": 1.0,
-      "seconds": 0.8275635829777457,
+      "seconds": 0.8245524160156492,
       "text": " his surprise!\n\nThe guard had learnt how to play and he decided to enjoy the curious cat. He was so excited he jumped near the same pond to a wave at him! He asked the lady why she was on the warning.\n\n\"What do you stay?\" the lady asked.\n\nThe lady smiled a"
+    },
+    {
+      "model": "revising",
+      "seed": 123,
+      "temperature": 1.0,
+      "seconds": 0.7058980829897337,
+      "text": "eh eht r!\" ThT ,yas daciede.yponnit sdnas wahts dar os smu hacene Sared tong mot or! cea ndenu keppuy \"'et It ju area nd'tn ewh int our eidehs gngand rcarated htaw htit heh nt'n't toC\n.\" Maan tolbes oegut.ht ginw  ehT\n\n.ha dlinwthaW \"'the louoyd wa in slpe"
     },
     {
       "model": "d3pm",
       "seed": 456,
       "temperature": 1.0,
-      "seconds": 0.6417967500165105,
+      "seconds": 0.6512026669806801,
       "text": " lef the to said. He hoped at out to exciting. Help, some dangerhed it she harded he ende. It could bed braved to noise!\n\nHe asked his felong toy sprowed beared. His dad ral the moster and waved all crangle, so ca trother why mor to hit he ends walked he w"
     },
     {
       "model": "ar",
       "seed": 456,
       "temperature": 1.0,
-      "seconds": 0.8279463750077412,
+      "seconds": 0.8286887499853037,
       "text": "om saw the ones were stuck in the sand. He tried to carefully push them, but the sand was too high. The little boy was worried. He cried and cried.\n\nThe joy had roared traffic. The sand was hot and nice. He felt comfortable. When he reached the sand, he wa"
+    },
+    {
+      "model": "revising",
+      "seed": 456,
+      "temperature": 1.0,
+      "seconds": 0.7138192499987781,
+      "text": "a ist  heht holouopudkced echats ghdethe ffluc lily.\nLiy ahw hormpa in toek ht emaS ,uV iylreft icxe thend he rory ak dand. Lily ot awng ih dluf slexpid day. O e fre, Suois 't ngy, pnouhr ale.\nWh ot flee td nam tidayd, thelt wanguplly to Be wodna rli  Bneu"
     },
     {
       "model": "d3pm",
       "seed": 123,
       "temperature": 0.85,
-      "seconds": 0.6400016250263434,
+      "seconds": 0.6469309589883778,
       "text": "he book, and jump back. They began so more thi the truck the pot was flawing nown!\n\nOw laft tie the book in the swool of aroun. She had and peek on the booke was so happy and had drop a new pot. The oas and wrong around, and their they find to leased they "
     },
     {
       "model": "ar",
       "seed": 123,
       "temperature": 0.85,
-      "seconds": 0.829496874997858,
+      "seconds": 0.8239852499973495,
       "text": " his string. He was surprised and happy. He played with the truck all day and made many new adventures.\n\nAs he walked around, he saw something very strange. It was a magical box up that he had never seen before. Before he knew, he was decided to explore a "
+    },
+    {
+      "model": "revising",
+      "seed": 123,
+      "temperature": 0.85,
+      "seconds": 0.7073811670124996,
+      "text": "eh eht r!\" The ,wor doolede. tond to dnas waht ooar os smu hac nehSared tand morfor! cea ndrys klophy thet ot bubarea nd'nd swh in houm en eht huggnd kcarated htat hrot toh na det thW\n.\" ncan togbeht eve .he ginw ter a eva dlike daW \"'the lluoyd wr in slpe"
     },
     {
       "model": "d3pm",
       "seed": 456,
       "temperature": 0.85,
-      "seconds": 0.7140610829810612,
+      "seconds": 0.6544810000050347,
       "text": " like he took it. He hoped at her to exciting prestly too sing the bit she found the ends. It could bed braved to noise!\n\nHe asked his felong the shrowed beared. He recided  She poited and waved all cringme, so ca tripped out her to hit he ends walked her "
     },
     {
       "model": "ar",
       "seed": 456,
       "temperature": 0.85,
-      "seconds": 0.8248641250247601,
+      "seconds": 0.8382985839853063,
       "text": "om saw the moon and ran to her. She got angry and kicked her arms and said, \"You should not leave the moon far away. They are not yours. They are not mine. You are angry and don't stop.\" She grabbed the moon and took the moon. The moon turned around and sa"
+    },
+    {
+      "model": "revising",
+      "seed": 456,
+      "temperature": 0.85,
+      "seconds": 0.7085493750055321,
+      "text": "stiste, eht holouipedkced eeh to god the felef ehT .rece ahw hormpamen toek ht emaS ,ul iylrefe ice  them bne rory skedi th Lily ot awnt ka elufhs yzad cray. O e vee, konid htingy, pniehr ale.\nThert flee t knam Tidayd, thelt wing in yot. He wodna sni  Bobu"
     }
   ],
   "completions": [
     {
       "model": "d3pm",
       "seed": 42,
+      "temperature": 1.0,
       "prefix": "Once upon a time, there was a little ",
-      "seconds": 0.6425144580134656,
-      "text": "Once upon a time, there was a little betters about the point abount a toy veryone her full and every slittle with othere 3 yater.\n\nThe tall a big save Lily she castle, and called the would jam of the came bitter its play, fastly saw athing. She neighle and",
-      "temperature": 1.0
+      "seconds": 0.649191916018026,
+      "text": "Once upon a time, there was a little betters about the point abount a toy veryone her full and every slittle with othere 3 yater.\n\nThe tall a big save Lily she castle, and called the would jam of the came bitter its play, fastly saw athing. She neighle and"
     },
     {
       "model": "ar",
       "seed": 42,
+      "temperature": 1.0,
       "prefix": "Once upon a time, there was a little ",
-      "seconds": 0.7850183749978896,
-      "text": "Once upon a time, there was a little boy who wanted to sleep with his family. One day he was walking sleeping in the park when he was a special girl who was playing outside. She walked up to the sky and soon the birds were leaving the ground. They asked Da",
-      "temperature": 1.0
+      "seconds": 0.8161482909927145,
+      "text": "Once upon a time, there was a little boy who wanted to sleep with his family. One day he was walking sleeping in the park when he was a special girl who was playing outside. She walked up to the sky and soon the birds were leaving the ground. They asked Da"
+    },
+    {
+      "model": "revising",
+      "seed": 42,
+      "temperature": 1.0,
+      "prefix": "Once upon a time, there was a little ",
+      "seconds": 0.8750512090045959,
+      "text": "Once upon a time, there was a little tllad psepy thgeioh, wa nd hero tnve wial,y bciekorf tit wsaw s him os hicpuc olce.\nOnen.\n\nThe lga ,npo saw ith ginitmw a s a fayil wyer too. The hg oouloocus. Sl a sh d the.He reht purdet eh, swa ho ere tor vih tia nds"
     }
   ],
   "caveats": [
@@ -115,6 +159,5 @@
     "Same seed controls reproducibility within each model, not identical random choices across models.",
     "D3PM prefix continuation freezes the prompt but is not a conditionally trained continuation model.",
     "Generation time reflects this notebook implementation and hardware; AR uses no KV cache."
-  ],
-  "dataset_revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64"
+  ]
 }

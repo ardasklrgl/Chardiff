@@ -1,10 +1,10 @@
 # Chardiff
 
-Can a small language model write a story by filling in 256 blank character positions? Chardiff trains a masked discrete diffusion model and a causal Transformer from scratch on the same subset of [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories).
+Can a small language model write a story by filling in 256 blank character positions? Chardiff trains two discrete diffusion models and a causal Transformer from scratch on the same subset of [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories).
 
-In one run, the **autoregressive Transformer generated more readable text**. The masked model recovered 96.2% of hidden characters when only about 6% of the text was missing. With every position masked, its top prediction matched the original character only 18.9% of the time.
+In this experiment, the **autoregressive Transformer generated the most readable text**. The revising diffusion model often scrambled words even after a fixed opening. The masked model recovered 96.2% of hidden characters when only about 6% of the text was missing. With every position masked, its top prediction matched the original character only 18.9% of the time.
 
-[Results](#results) · [Generated text](#generated-text) · [Train locally](#train-locally) · [Notebooks](#notebooks) · [Learning guide](LEARNING_GUIDE.md)
+[Results](#results) · [Generated text](#generated-text) · [Train locally](#train-locally) · [Notebooks](#notebooks)
 
 ## Models
 
@@ -14,7 +14,7 @@ In one run, the **autoregressive Transformer generated more readable text**. The
 | Autoregressive Transformer | Uses causal attention to predict the next character, starting from a beginning-of-sequence token. | [train_ar.py](train_ar.py) | [Autoregressive baseline](Autoregressive_Character_Transformer.ipynb) |
 | Revising D3PM | Trains on masks and random character substitutions. During generation it can replace or re-mask previously revealed characters. | [train_revising.py](train_revising.py) | [Revising diffusion](Revising_Character_D3PM.ipynb) |
 
-All three models use six Transformer blocks, width 256, eight attention heads and 256-character windows. The diffusion models add a timestep embedding. The [learning guide](LEARNING_GUIDE.md) derives the losses and reverse transitions.
+All three models use six Transformer blocks, width 256, eight attention heads and 256-character windows. The diffusion models add a timestep embedding.
 
 ## Results
 
@@ -32,20 +32,27 @@ The revising experiment used fewer updates, a different noise process and an aux
 
 ### Shared-window evaluation
 
-The [comparison notebook](Compare_Character_Models.ipynb) evaluated the best masked and autoregressive checkpoints on the same 256 held-out windows (65,536 characters). This smaller sample produced **1.815 bound BPC** for masked diffusion and **0.896 NLL BPC** for the autoregressive model. The notebook uses a separate evaluation draw from the training logs.
+The [comparison notebook](Compare_Character_Models.ipynb) evaluated all three best checkpoints on the same 256 held-out windows (65,536 characters). Both diffusion models used the same sampled timesteps and their own corruption processes. This evaluation used a separate draw from the training logs.
 
-The [full comparison record](results/character_model_comparison.json) includes the corpus fingerprint, checkpoint steps, metrics, eight unconditional samples and two prefix completions. The evaluation ran on CPU with PyTorch 2.10.0.
+| Model | Score on shared windows |
+| --- | ---: |
+| Masked D3PM | 1.815 bound BPC |
+| Revising D3PM | 3.125 bound BPC |
+| Autoregressive Transformer | 0.896 NLL BPC |
+
+The [full comparison record](results/character_model_comparison.json) includes the corpus fingerprint, checkpoint steps, metrics, 12 unconditional samples and three prefix completions. The evaluation ran on CPU with PyTorch 2.10.0.
 
 ## Generated text
 
-These excerpts use temperature 1.0. The unconditional samples use seed 123. The prefix completions use seed 42 and preserve the same opening text. The masked model fills the remaining positions with the prefix fixed.
+Each row shows excerpts from two 256-character samples at temperature 1.0. Free generation uses seed 123. Prefix completion uses seed 42 and the same opening words for all three models. Both diffusion samplers keep those words fixed.
 
-| Model | Unconditional sample | Prefix completion |
+| Model | Free generation | Prefix completion |
 | --- | --- | --- |
 | Masked D3PM | “d stuck, and yumm back. They pendlesh more thi the truck the ant was flawing noise saw it again!” | “Once upon a time, there was a little betters about the point abount a toy veryone her full and every slittle with othere 3 yater.” |
+| Revising D3PM | “eh eht r!" ThT ,yas daciede.yponnit sdnas wahts dar os smu hacene Sared tong mot or! cea ndenu keppuy” | “Once upon a time, there was a little tllad psepy thgeioh, wa nd hero tnve wial,y bciekorf tit wsaw s him os hicpuc olce.” |
 | Autoregressive Transformer | “his surprise!<br><br>The guard had learnt how to play and he decided to enjoy the curious cat.” | “Once upon a time, there was a little boy who wanted to sleep with his family. One day he was walking sleeping in the park when he was a special girl who was playing outside.” |
 
-Training windows start at random offsets in packed stories, so a sample can start or end mid-word. The autoregressive text has clearer word boundaries but still loses track of the story.
+In the seed-123 sample, the revising model replaced visible characters 70 times and re-masked them 61 times across 128 steps. It still produced many scrambled words. The autoregressive model wrote clearer sentences but lost track of the story. Random training windows can start or end mid-word.
 
 ## Train locally
 
@@ -88,6 +95,7 @@ By default each session lasts up to 135 minutes. Rerun the same command to resum
 
 ```bash
 python train_d3pm.py --sample-only --prefix "Once upon a time, there was a little " --seed 42
+python train_revising.py --sample-only --prefix "Once upon a time, there was a little " --seed 42
 python train_ar.py --sample-only --checkpoint latest --temperature 0.85
 ```
 
@@ -97,7 +105,7 @@ Sampling defaults to the best validation checkpoint. The scripts and notebooks s
 
 In Colab, select a GPU runtime and run all cells. The training notebooks save under `MyDrive/CharD3PM`. For local Jupyter, install `notebook` and `matplotlib` alongside the requirements. Copy the complete run folders, including `data` and `checkpoints`, into the local run root to reuse Colab runs.
 
-Set `TRAIN=False` to inspect a saved run. After training masked diffusion and the autoregressive baseline, run [Compare_Character_Models.ipynb](Compare_Character_Models.ipynb) to produce `character_model_comparison.json` in the run root.
+Set `TRAIN=False` to inspect a saved run. After training all three models, run [Compare_Character_Models.ipynb](Compare_Character_Models.ipynb) to produce `character_model_comparison.json` in the run root. Set `REVISING_RUN = None` to compare only masked diffusion and the autoregressive baseline.
 
 To run the notebook tests locally, install `pytest`, `nbformat`, `ipython` and `matplotlib`, then run `python -m pytest -q tests`.
 
